@@ -1,4 +1,18 @@
-    public static void iniciarRonda(Scanner in) {}
+    public static void iniciarRonda(Scanner in) {
+        if (historialSize >= MAX_HISTORIAL) {
+            System.out.println("Historial lleno. No se pueden jugar más rondas.");
+            return;
+        }
+        char tipo = leerTipoApuesta(in);
+        System.out.print("Ingrese monto a apostar: ");
+        int apuesta = in.nextInt();
+
+        int numero = girarRuleta();
+        boolean acierto = evaluarResultado(numero, tipo);
+        registrarResultado(numero, apuesta, acierto);
+        mostrarResultado(numero, tipo, apuesta, acierto);
+
+    }
 
     /**
      * Permite al usuario seleccionar el tipo de apuesta (R/N/P/I).
@@ -9,7 +23,8 @@
      * @return el tipo de apuesta elegido.
      */
     public static char leerTipoApuesta(Scanner in) {
-        return ’ ’;
+        System.out.print("Apuesta (P=Par, I=Impar, R=Rojo, N=Negro): ");
+        return in.next().toUpperCase().charAt(0);
     }
 
     /**
@@ -17,15 +32,11 @@
      * @return número de la ruleta.
      */
     public static int girarRuleta() {
-        return 0;
+        // rng.nextInt(37) genera un número en el rango [0, 36] (excluye el 37)
+        return rng.nextInt(37);
     }
 
-    /**
-     * Evalúa si la apuesta realizada por el jugador fue acertada.
-     * @param numero número obtenido en la ruleta.
-     * @param tipo tipo de apuesta elegida.
-     * @return true si acertó, false si perdió.
-     */
-        public static boolean evaluarResultado(int numero, char tipo) {
 
-    }
+    
+
+
