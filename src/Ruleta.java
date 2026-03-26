@@ -1,24 +1,46 @@
-    public static boolean evaluarResultado(int numero, char tipo) {
-        if (numero == 0) return false;
+/**
+ * Registra los resultados de la ronda en los arreglos de historial.
+ */
+public static void registrarResultado(int numero, int apuesta, boolean acierto) {
+
+    historialNumeros[historialSize] = numero;
+    historialApuestas[historialSize] = apuesta;
+    historialAciertos[historialSize] = acierto;
 
 
-        if (tipo == 'P') return numero % 2 == 0;
-        if (tipo == 'I') return numero % 2 != 0;
-        if (tipo == 'R') return esRojo(numero);
+    historialSize++;
+}
 
+/**
+ * Muestra en consola el resultado de la ronda.
+ */
+public static void mostrarResultado(int num, char tipo, int monto, boolean acierto) {
+    System.out.println("El número ganador es: " + num);
+    if (acierto) {
+        System.out.println("¡Ganaste! Obteniendo: +" + monto);
+    } else {
+        System.out.println("Perdiste. Perdiendo: -" + monto);
+    }
+}
 
-        return !esRojo(numero);
+/**
+ * Muestra estadísticas generales de todas las rondas jugadas.
+ */
+public static void mostrarEstadisticas() {
+    int apostado = 0, aciertos = 0, balance = 0;
+
+    for (int i = 0; i < historialSize; i++) {
+        apostado += historialApuestas[i];
+
+        aciertos += historialAciertos[i] ? 1 : 0;
+
+        balance += historialAciertos[i] ? historialApuestas[i] : -historialApuestas[i];
     }
 
-    /**
-     * Determina si un número corresponde a color rojo.
-     */
-    public static boolean esRojo(int n) {
 
-        for (int rojo : numerosRojos) {
-
-            if (n == rojo) return true;
-        }
-
-        return false;
-    }
+    System.out.println("\n-- Estadísticas --\nRondas: " + historialSize);
+    System.out.println("Total apostado: " + apostado + "\nAciertos: " + aciertos);
+    System.out.println("% de acierto: " + (historialSize > 0 ? (aciertos * 100.0 / historialSize) : 0) + "%");
+    System.out.println("Balance neto: " + balance);
+}
+}
